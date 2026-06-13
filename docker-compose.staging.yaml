@@ -1,0 +1,28 @@
+services:
+  nginx-1:
+    ## config container
+    container_name: nginx-ku1
+    # image: nginx:alpine #menggunakan image dengan tag alpine
+    build: 
+      context: ./docker/nginx
+      dockerfile: Dockerfile.staging
+      args:
+        - VERSION=1.1.1
+    ports:
+      - 8000:80
+    environment:
+      - SPEED=90
+      - RATE_LIMIT=true
+
+
+  nodejs:
+    container_name: node-ku
+    build: 
+      context: ./docker/nodejs
+      dockerfile: Dockerfile.staging
+    ports:
+      - 3000:3000
+
+  
+    
+  

@@ -1,0 +1,56 @@
+services:
+  # nginx:
+  #   container_name: nginx-ku
+  #   image: nginx:alpine
+  #   depends_on:
+  #     - mysql
+
+  # mysql:
+  #   container_name: mysql-ku
+  #   image: mysql:8.0
+  #   environment:
+  #     - MYSQL_ROOT_PASSWORD=root
+
+  # test-onfailure:
+  #   container_name: test-onfailure
+  #   image: alpine
+  #   restart: on-failure
+  #   command: 
+  #     - /bin/sh
+  #     - -c
+  #     - |
+  #       sleep 10
+  #       exit 1
+
+  # nginx:
+  #   container_name: nginx-test-always
+  #   image: nginx:alpine
+  #   ports:
+  #     - 8000:80
+  #   restart: always
+
+  nginx-1:
+    ## config container
+    container_name: nginx-ku1
+    # image: nginx:alpine #menggunakan image dengan tag alpine
+    image: nginx:alpine
+    ports:
+      - 8081:80
+    volumes:
+      - ./docker/nginx:/usr/share/nginx/html
+
+  # mysql:
+  #   container_name: mysql-ku
+  #   image: mysql:8.0
+  #   ports:
+  #     - 3306:3306
+  #   environment:
+  #     - MYSQL_ROOT_PASSWORD=root
+  #   volumes:
+  #     - mysql-dari-compose:/var/lib/mysql
+
+# volumes:
+#   mysql-dari-compose:
+#   volume-nginx:
+#     external: true
+      
